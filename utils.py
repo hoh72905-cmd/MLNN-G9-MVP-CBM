@@ -136,14 +136,15 @@ def exp_lr_scheduler_with_warmup(optimizer, init_lr, epoch, warmup_epoch, max_ep
         if epoch == warmup_epoch:
             lr = init_lr
         for param_group in optimizer.param_groups:
-            param_group['lr'] = lr
+            # 'lr_mult' is only set on the Res-CG group; official groups are unchanged.
+            param_group['lr'] = lr * param_group.get('lr_mult', 1.0)
 
         return lr
 
     else:
         lr = init_lr * (1 - epoch / max_epoch)**0.9
         for param_group in optimizer.param_groups:
-            param_group['lr'] = lr
+            param_group['lr'] = lr * param_group.get('lr_mult', 1.0)
 
     return lr
 
@@ -280,4 +281,3 @@ def cal_dice(pred, target, C):
     dice = 2 * intersection / summ
 
     return dice, intersection, summ
-

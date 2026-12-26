@@ -1,0 +1,931 @@
+use model: mvpcbm
+rescg_f3_seed1
+./dataset/busi/
+start loading train dataset
+load class 0
+load class 1
+load class 2
+load done, 625 images
+./dataset/busi/
+start loading val dataset
+load class 0
+load class 1
+load class 2
+load done, 77 images
+./dataset/busi/
+start loading test dataset
+load class 0
+load class 1
+load class 2
+load done, 78 images
+/home/user/anaconda3/envs/mvpcbm/lib/python3.8/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/user/anaconda3/envs/mvpcbm/lib/python3.8/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/user/anaconda3/envs/mvpcbm/lib/python3.8/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+/home/user/anaconda3/envs/mvpcbm/lib/python3.8/site-packages/torch/nn/modules/lazy.py:180: UserWarning: Lazy modules are a new feature under heavy development so changes to the API or functionality can happen at any moment.
+  warnings.warn('Lazy modules are a new feature under heavy development '
+BMAC: 33.33333, Acc: 16.88312
+Starting epoch 1/100
+0 loss_cls: 2.23234, loss_concept: 2.23234, batch_time: 2.31838
+1 loss_cls: 2.14122, loss_concept: 2.14122, batch_time: 3.73170
+2 loss_cls: 2.21277, loss_concept: 2.21277, batch_time: 5.18081
+3 loss_cls: 2.09829, loss_concept: 2.09829, batch_time: 6.62148
+[epoch 1] epoch loss_cls: 2.17116, epoch_loss_concept: 0.00000
+epoch 1 val BMAC: 33.33 ACC: 16.88 | test BMAC: 33.33 ACC: 16.67
+save done
+BMAC: 33.33333/best BMAC: 33.33333, Acc: 16.88312
+Starting epoch 2/100
+0 loss_cls: 2.18539, loss_concept: 2.18539, batch_time: 1.94067
+1 loss_cls: 2.12158, loss_concept: 2.12158, batch_time: 3.44462
+2 loss_cls: 2.09294, loss_concept: 2.09294, batch_time: 4.86505
+3 loss_cls: 2.28956, loss_concept: 2.28956, batch_time: 6.28619
+[epoch 2] epoch loss_cls: 2.17237, epoch_loss_concept: 0.00000
+epoch 2 val BMAC: 33.33 ACC: 16.88 | test BMAC: 33.33 ACC: 16.67
+save done
+BMAC: 33.33333/best BMAC: 33.33333, Acc: 16.88312
+Starting epoch 3/100
+0 loss_cls: 2.26391, loss_concept: 2.26391, batch_time: 1.98314
+1 loss_cls: 2.17818, loss_concept: 2.17818, batch_time: 3.44288
+2 loss_cls: 2.08541, loss_concept: 2.08541, batch_time: 4.86269
+3 loss_cls: 2.12307, loss_concept: 2.12307, batch_time: 6.28344
+[epoch 3] epoch loss_cls: 2.16264, epoch_loss_concept: 0.00000
+epoch 3 val BMAC: 33.33 ACC: 16.88 | test BMAC: 33.33 ACC: 16.67
+save done
+BMAC: 33.33333/best BMAC: 33.33333, Acc: 16.88312
+Starting epoch 4/100
+0 loss_cls: 2.15270, loss_concept: 2.15270, batch_time: 1.86922
+1 loss_cls: 2.16627, loss_concept: 2.16627, batch_time: 3.28333
+2 loss_cls: 2.10359, loss_concept: 2.10359, batch_time: 4.75058
+3 loss_cls: 2.15757, loss_concept: 2.15757, batch_time: 6.16918
+[epoch 4] epoch loss_cls: 2.14503, epoch_loss_concept: 0.00000
+epoch 4 val BMAC: 33.33 ACC: 16.88 | test BMAC: 33.33 ACC: 16.67
+save done
+BMAC: 33.33333/best BMAC: 33.33333, Acc: 16.88312
+Starting epoch 5/100
+0 loss_cls: 2.15259, loss_concept: 2.15259, batch_time: 1.90840
+1 loss_cls: 2.25813, loss_concept: 2.25813, batch_time: 3.22550
+2 loss_cls: 2.14457, loss_concept: 2.14457, batch_time: 4.65013
+3 loss_cls: 2.03186, loss_concept: 2.03186, batch_time: 6.09670
+[epoch 5] epoch loss_cls: 2.14679, epoch_loss_concept: 0.00000
+epoch 5 val BMAC: 33.33 ACC: 16.88 | test BMAC: 33.33 ACC: 16.67
+save done
+BMAC: 33.33333/best BMAC: 33.33333, Acc: 16.88312
+Starting epoch 6/100
+0 loss_cls: 2.13683, loss_concept: 2.13683, batch_time: 2.06220
+1 loss_cls: 2.08494, loss_concept: 2.08494, batch_time: 3.60721
+2 loss_cls: 2.27251, loss_concept: 2.27251, batch_time: 5.01689
+3 loss_cls: 2.36297, loss_concept: 2.36297, batch_time: 6.46992
+[epoch 6] epoch loss_cls: 2.21431, epoch_loss_concept: 0.00000
+epoch 6 val BMAC: 40.05 ACC: 48.05 | test BMAC: 42.68 ACC: 52.56
+save done
+BMAC: 40.05168/best BMAC: 40.05168, Acc: 48.05195
+Starting epoch 7/100
+0 loss_cls: 2.25258, loss_concept: 2.25258, batch_time: 2.01287
+1 loss_cls: 2.24058, loss_concept: 2.24058, batch_time: 3.43510
+2 loss_cls: 2.33121, loss_concept: 2.33121, batch_time: 4.87557
+3 loss_cls: 2.35388, loss_concept: 2.35388, batch_time: 6.29760
+[epoch 7] epoch loss_cls: 2.29456, epoch_loss_concept: 0.00000
+epoch 7 val BMAC: 45.34 ACC: 33.77 | test BMAC: 52.04 ACC: 37.18
+save done
+BMAC: 45.34174/best BMAC: 45.34174, Acc: 33.76623
+Starting epoch 8/100
+0 loss_cls: 2.26909, loss_concept: 2.26909, batch_time: 2.08736
+1 loss_cls: 2.21644, loss_concept: 2.21644, batch_time: 3.55701
+2 loss_cls: 2.25697, loss_concept: 2.25697, batch_time: 5.05828
+3 loss_cls: 2.05216, loss_concept: 2.05216, batch_time: 6.47654
+[epoch 8] epoch loss_cls: 2.19867, epoch_loss_concept: 0.00000
+epoch 8 val BMAC: 61.54 ACC: 41.56 | test BMAC: 57.31 ACC: 39.74
+save done
+BMAC: 61.53846/best BMAC: 61.53846, Acc: 41.55844
+Starting epoch 9/100
+0 loss_cls: 2.08591, loss_concept: 2.08591, batch_time: 1.88446
+1 loss_cls: 2.05600, loss_concept: 2.05600, batch_time: 3.31587
+2 loss_cls: 2.33350, loss_concept: 2.33350, batch_time: 4.74028
+3 loss_cls: 2.42140, loss_concept: 2.42140, batch_time: 6.20234
+[epoch 9] epoch loss_cls: 2.22420, epoch_loss_concept: 0.00000
+epoch 9 val BMAC: 33.33 ACC: 27.27 | test BMAC: 33.33 ACC: 26.92
+save done
+BMAC: 33.33333/best BMAC: 61.53846, Acc: 27.27273
+Starting epoch 10/100
+0 loss_cls: 2.35943, loss_concept: 2.35943, batch_time: 1.86929
+1 loss_cls: 2.27230, loss_concept: 2.27230, batch_time: 3.31176
+2 loss_cls: 2.27595, loss_concept: 2.27595, batch_time: 4.73725
+3 loss_cls: 2.18925, loss_concept: 2.18925, batch_time: 6.16089
+[epoch 10] epoch loss_cls: 2.27423, epoch_loss_concept: 0.00000
+epoch 10 val BMAC: 61.09 ACC: 40.26 | test BMAC: 55.56 ACC: 34.62
+save done
+BMAC: 61.09265/best BMAC: 61.53846, Acc: 40.25974
+Starting epoch 11/100
+0 loss_cls: 2.14825, loss_concept: 2.14825, batch_time: 1.90803
+1 loss_cls: 2.15719, loss_concept: 2.15719, batch_time: 3.30848
+2 loss_cls: 2.15293, loss_concept: 2.15293, batch_time: 4.73255
+3 loss_cls: 2.11718, loss_concept: 2.11718, batch_time: 6.15484
+[epoch 11] epoch loss_cls: 2.14389, epoch_loss_concept: 0.00000
+epoch 11 val BMAC: 65.08 ACC: 42.86 | test BMAC: 55.19 ACC: 35.90
+save done
+BMAC: 65.07937/best BMAC: 65.07937, Acc: 42.85714
+Starting epoch 12/100
+0 loss_cls: 2.10144, loss_concept: 2.10144, batch_time: 1.90192
+1 loss_cls: 2.04150, loss_concept: 2.04150, batch_time: 3.38779
+2 loss_cls: 1.93102, loss_concept: 1.93102, batch_time: 4.89182
+3 loss_cls: 1.84653, loss_concept: 1.84653, batch_time: 6.26977
+[epoch 12] epoch loss_cls: 1.98013, epoch_loss_concept: 0.00000
+epoch 12 val BMAC: 62.52 ACC: 41.56 | test BMAC: 52.99 ACC: 33.33
+save done
+BMAC: 62.51526/best BMAC: 65.07937, Acc: 41.55844
+Starting epoch 13/100
+0 loss_cls: 1.81170, loss_concept: 1.81170, batch_time: 1.89399
+1 loss_cls: 1.85604, loss_concept: 1.85604, batch_time: 3.29103
+2 loss_cls: 2.24810, loss_concept: 2.24810, batch_time: 4.74430
+3 loss_cls: 1.77877, loss_concept: 1.77877, batch_time: 6.18087
+[epoch 13] epoch loss_cls: 1.92365, epoch_loss_concept: 0.00000
+epoch 13 val BMAC: 57.11 ACC: 37.66 | test BMAC: 48.30 ACC: 30.77
+save done
+BMAC: 57.10594/best BMAC: 65.07937, Acc: 37.66234
+Starting epoch 14/100
+0 loss_cls: 1.96161, loss_concept: 1.96161, batch_time: 2.05910
+1 loss_cls: 1.76783, loss_concept: 1.76783, batch_time: 3.45838
+2 loss_cls: 1.86302, loss_concept: 1.86302, batch_time: 4.87520
+3 loss_cls: 1.90549, loss_concept: 1.90549, batch_time: 6.30098
+[epoch 14] epoch loss_cls: 1.87449, epoch_loss_concept: 0.00000
+epoch 14 val BMAC: 65.04 ACC: 44.16 | test BMAC: 58.22 ACC: 41.03
+save done
+BMAC: 65.04245/best BMAC: 65.07937, Acc: 44.15584
+Starting epoch 15/100
+0 loss_cls: 1.76378, loss_concept: 1.76378, batch_time: 2.00572
+1 loss_cls: 1.74085, loss_concept: 1.74085, batch_time: 3.40376
+2 loss_cls: 1.66988, loss_concept: 1.66988, batch_time: 4.83854
+3 loss_cls: 1.88634, loss_concept: 1.88634, batch_time: 6.26204
+[epoch 15] epoch loss_cls: 1.76521, epoch_loss_concept: 0.00000
+epoch 15 val BMAC: 70.47 ACC: 53.25 | test BMAC: 65.80 ACC: 53.85
+save done
+BMAC: 70.46881/best BMAC: 70.46881, Acc: 53.24675
+Starting epoch 16/100
+0 loss_cls: 1.69968, loss_concept: 1.69968, batch_time: 2.08106
+1 loss_cls: 1.74855, loss_concept: 1.74855, batch_time: 3.48072
+2 loss_cls: 1.80202, loss_concept: 1.80202, batch_time: 4.90285
+3 loss_cls: 1.73428, loss_concept: 1.73428, batch_time: 6.35913
+[epoch 16] epoch loss_cls: 1.74613, epoch_loss_concept: 0.00000
+epoch 16 val BMAC: 68.68 ACC: 53.25 | test BMAC: 68.90 ACC: 57.69
+save done
+BMAC: 68.67990/best BMAC: 70.46881, Acc: 53.24675
+Starting epoch 17/100
+0 loss_cls: 1.56869, loss_concept: 1.56869, batch_time: 1.97666
+1 loss_cls: 1.73091, loss_concept: 1.73091, batch_time: 3.41201
+2 loss_cls: 1.64259, loss_concept: 1.64259, batch_time: 4.83064
+3 loss_cls: 1.79701, loss_concept: 1.79701, batch_time: 6.28693
+[epoch 17] epoch loss_cls: 1.68480, epoch_loss_concept: 0.00000
+epoch 17 val BMAC: 74.17 ACC: 71.43 | test BMAC: 71.56 ACC: 66.67
+save done
+BMAC: 74.16589/best BMAC: 74.16589, Acc: 71.42857
+Starting epoch 18/100
+0 loss_cls: 1.75703, loss_concept: 1.75703, batch_time: 1.91373
+1 loss_cls: 1.62114, loss_concept: 1.62114, batch_time: 3.31574
+2 loss_cls: 1.47884, loss_concept: 1.47884, batch_time: 4.72880
+3 loss_cls: 1.75007, loss_concept: 1.75007, batch_time: 6.19177
+[epoch 18] epoch loss_cls: 1.65177, epoch_loss_concept: 0.00000
+epoch 18 val BMAC: 75.93 ACC: 61.04 | test BMAC: 79.11 ACC: 70.51
+save done
+BMAC: 75.93208/best BMAC: 75.93208, Acc: 61.03896
+Starting epoch 19/100
+0 loss_cls: 1.54570, loss_concept: 1.54570, batch_time: 2.05224
+1 loss_cls: 1.61897, loss_concept: 1.61897, batch_time: 3.48252
+2 loss_cls: 1.56715, loss_concept: 1.56715, batch_time: 4.91867
+3 loss_cls: 1.71210, loss_concept: 1.71210, batch_time: 6.34283
+[epoch 19] epoch loss_cls: 1.61098, epoch_loss_concept: 0.00000
+epoch 19 val BMAC: 87.41 ACC: 85.71 | test BMAC: 72.65 ACC: 76.92
+save done
+BMAC: 87.41233/best BMAC: 87.41233, Acc: 85.71429
+Starting epoch 20/100
+0 loss_cls: 1.61983, loss_concept: 1.61983, batch_time: 1.88079
+1 loss_cls: 1.43181, loss_concept: 1.43181, batch_time: 3.29587
+2 loss_cls: 1.53259, loss_concept: 1.53259, batch_time: 4.71649
+3 loss_cls: 1.61579, loss_concept: 1.61579, batch_time: 6.13157
+[epoch 20] epoch loss_cls: 1.55001, epoch_loss_concept: 0.00000
+epoch 20 val BMAC: 85.94 ACC: 80.52 | test BMAC: 74.74 ACC: 71.79
+save done
+BMAC: 85.93577/best BMAC: 87.41233, Acc: 80.51948
+Starting epoch 21/100
+0 loss_cls: 1.51792, loss_concept: 1.51792, batch_time: 1.90460
+1 loss_cls: 1.54560, loss_concept: 1.54560, batch_time: 3.31802
+2 loss_cls: 1.40804, loss_concept: 1.40804, batch_time: 4.74005
+3 loss_cls: 1.46288, loss_concept: 1.46288, batch_time: 6.16308
+[epoch 21] epoch loss_cls: 1.48361, epoch_loss_concept: 0.00000
+epoch 21 val BMAC: 87.56 ACC: 80.52 | test BMAC: 73.69 ACC: 73.08
+save done
+BMAC: 87.55999/best BMAC: 87.55999, Acc: 80.51948
+Starting epoch 22/100
+0 loss_cls: 1.45004, loss_concept: 1.45004, batch_time: 2.00646
+1 loss_cls: 1.53705, loss_concept: 1.53705, batch_time: 3.39536
+2 loss_cls: 1.35479, loss_concept: 1.35479, batch_time: 4.86060
+3 loss_cls: 1.33700, loss_concept: 1.33700, batch_time: 6.30340
+[epoch 22] epoch loss_cls: 1.41972, epoch_loss_concept: 0.00000
+epoch 22 val BMAC: 89.61 ACC: 88.31 | test BMAC: 73.18 ACC: 76.92
+save done
+BMAC: 89.61013/best BMAC: 89.61013, Acc: 88.31169
+Starting epoch 23/100
+0 loss_cls: 1.29007, loss_concept: 1.29007, batch_time: 1.86871
+1 loss_cls: 1.58286, loss_concept: 1.58286, batch_time: 3.30185
+2 loss_cls: 1.45332, loss_concept: 1.45332, batch_time: 4.74509
+3 loss_cls: 1.55281, loss_concept: 1.55281, batch_time: 6.16764
+[epoch 23] epoch loss_cls: 1.46976, epoch_loss_concept: 0.00000
+epoch 23 val BMAC: 88.10 ACC: 84.42 | test BMAC: 79.22 ACC: 80.77
+save done
+BMAC: 88.09666/best BMAC: 89.61013, Acc: 84.41558
+Starting epoch 24/100
+0 loss_cls: 1.34398, loss_concept: 1.34398, batch_time: 1.90725
+1 loss_cls: 1.43554, loss_concept: 1.43554, batch_time: 3.32073
+2 loss_cls: 1.37583, loss_concept: 1.37583, batch_time: 4.74623
+3 loss_cls: 1.29759, loss_concept: 1.29759, batch_time: 6.17828
+[epoch 24] epoch loss_cls: 1.36324, epoch_loss_concept: 0.00000
+epoch 24 val BMAC: 80.88 ACC: 75.32 | test BMAC: 80.04 ACC: 78.21
+save done
+BMAC: 80.88139/best BMAC: 89.61013, Acc: 75.32468
+Starting epoch 25/100
+0 loss_cls: 1.46250, loss_concept: 1.46250, batch_time: 1.87039
+1 loss_cls: 1.38305, loss_concept: 1.38305, batch_time: 3.32892
+2 loss_cls: 1.40579, loss_concept: 1.40579, batch_time: 4.73671
+3 loss_cls: 1.24943, loss_concept: 1.24943, batch_time: 6.16017
+[epoch 25] epoch loss_cls: 1.37519, epoch_loss_concept: 0.00000
+epoch 25 val BMAC: 89.81 ACC: 87.01 | test BMAC: 77.34 ACC: 82.05
+save done
+BMAC: 89.81174/best BMAC: 89.81174, Acc: 87.01299
+Starting epoch 26/100
+0 loss_cls: 1.17253, loss_concept: 1.17253, batch_time: 1.86183
+1 loss_cls: 1.28298, loss_concept: 1.28298, batch_time: 3.25122
+2 loss_cls: 1.33558, loss_concept: 1.33558, batch_time: 4.69470
+3 loss_cls: 1.40657, loss_concept: 1.40657, batch_time: 6.13070
+[epoch 26] epoch loss_cls: 1.29941, epoch_loss_concept: 0.00000
+epoch 26 val BMAC: 86.55 ACC: 81.82 | test BMAC: 75.13 ACC: 74.36
+save done
+BMAC: 86.54627/best BMAC: 89.81174, Acc: 81.81818
+Starting epoch 27/100
+0 loss_cls: 1.31305, loss_concept: 1.31305, batch_time: 2.08034
+1 loss_cls: 1.16592, loss_concept: 1.16592, batch_time: 3.48061
+2 loss_cls: 1.25773, loss_concept: 1.25773, batch_time: 5.01236
+3 loss_cls: 1.27831, loss_concept: 1.27831, batch_time: 6.44905
+[epoch 27] epoch loss_cls: 1.25375, epoch_loss_concept: 0.00000
+epoch 27 val BMAC: 84.52 ACC: 84.42 | test BMAC: 81.78 ACC: 79.49
+save done
+BMAC: 84.51884/best BMAC: 89.81174, Acc: 84.41558
+Starting epoch 28/100
+0 loss_cls: 1.24564, loss_concept: 1.24564, batch_time: 1.89277
+1 loss_cls: 1.20876, loss_concept: 1.20876, batch_time: 3.28556
+2 loss_cls: 1.24072, loss_concept: 1.24072, batch_time: 4.72221
+3 loss_cls: 1.30380, loss_concept: 1.30380, batch_time: 6.14112
+[epoch 28] epoch loss_cls: 1.24973, epoch_loss_concept: 0.00000
+epoch 28 val BMAC: 91.44 ACC: 87.01 | test BMAC: 85.71 ACC: 85.90
+save done
+BMAC: 91.43595/best BMAC: 91.43595, Acc: 87.01299
+Starting epoch 29/100
+0 loss_cls: 1.32705, loss_concept: 1.32705, batch_time: 2.01557
+1 loss_cls: 1.21176, loss_concept: 1.21176, batch_time: 3.42178
+2 loss_cls: 1.35975, loss_concept: 1.35975, batch_time: 4.86566
+3 loss_cls: 1.14799, loss_concept: 1.14799, batch_time: 6.28837
+[epoch 29] epoch loss_cls: 1.26164, epoch_loss_concept: 0.00000
+epoch 29 val BMAC: 92.21 ACC: 88.31 | test BMAC: 82.54 ACC: 83.33
+save done
+BMAC: 92.21115/best BMAC: 92.21115, Acc: 88.31169
+Starting epoch 30/100
+0 loss_cls: 1.22765, loss_concept: 1.22765, batch_time: 1.96500
+1 loss_cls: 1.14106, loss_concept: 1.14106, batch_time: 3.22930
+2 loss_cls: 1.46488, loss_concept: 1.46488, batch_time: 4.67079
+3 loss_cls: 1.22685, loss_concept: 1.22685, batch_time: 6.13764
+[epoch 30] epoch loss_cls: 1.26511, epoch_loss_concept: 0.00000
+epoch 30 val BMAC: 77.58 ACC: 71.43 | test BMAC: 84.56 ACC: 76.92
+save done
+BMAC: 77.57901/best BMAC: 92.21115, Acc: 71.42857
+Starting epoch 31/100
+0 loss_cls: 1.25129, loss_concept: 1.25129, batch_time: 1.87740
+1 loss_cls: 1.18128, loss_concept: 1.18128, batch_time: 3.29953
+2 loss_cls: 1.18693, loss_concept: 1.18693, batch_time: 4.75899
+3 loss_cls: 1.20100, loss_concept: 1.20100, batch_time: 6.17207
+[epoch 31] epoch loss_cls: 1.20512, epoch_loss_concept: 0.00000
+epoch 31 val BMAC: 83.74 ACC: 83.12 | test BMAC: 83.98 ACC: 84.62
+save done
+BMAC: 83.74365/best BMAC: 92.21115, Acc: 83.11688
+Starting epoch 32/100
+0 loss_cls: 1.07607, loss_concept: 1.07607, batch_time: 2.08359
+1 loss_cls: 1.03702, loss_concept: 1.03702, batch_time: 3.48282
+2 loss_cls: 1.20942, loss_concept: 1.20942, batch_time: 4.93840
+3 loss_cls: 1.32771, loss_concept: 1.32771, batch_time: 6.37212
+[epoch 32] epoch loss_cls: 1.16256, epoch_loss_concept: 0.00000
+epoch 32 val BMAC: 90.66 ACC: 85.71 | test BMAC: 86.69 ACC: 83.33
+save done
+BMAC: 90.66076/best BMAC: 92.21115, Acc: 85.71429
+Starting epoch 33/100
+0 loss_cls: 1.15529, loss_concept: 1.15529, batch_time: 1.82039
+1 loss_cls: 1.13228, loss_concept: 1.13228, batch_time: 3.21854
+2 loss_cls: 1.22038, loss_concept: 1.22038, batch_time: 4.64922
+3 loss_cls: 1.07213, loss_concept: 1.07213, batch_time: 6.07213
+[epoch 33] epoch loss_cls: 1.14502, epoch_loss_concept: 0.00000
+epoch 33 val BMAC: 93.76 ACC: 90.91 | test BMAC: 88.06 ACC: 88.46
+save done
+BMAC: 93.76154/best BMAC: 93.76154, Acc: 90.90909
+Starting epoch 34/100
+0 loss_cls: 1.03591, loss_concept: 1.03591, batch_time: 1.84246
+1 loss_cls: 1.04841, loss_concept: 1.04841, batch_time: 3.23039
+2 loss_cls: 1.15363, loss_concept: 1.15363, batch_time: 4.66994
+3 loss_cls: 1.03603, loss_concept: 1.03603, batch_time: 6.08683
+[epoch 34] epoch loss_cls: 1.06849, epoch_loss_concept: 0.00000
+epoch 34 val BMAC: 95.35 ACC: 92.21 | test BMAC: 86.47 ACC: 84.62
+save done
+BMAC: 95.34884/best BMAC: 95.34884, Acc: 92.20779
+Starting epoch 35/100
+0 loss_cls: 1.03901, loss_concept: 1.03901, batch_time: 1.89854
+1 loss_cls: 1.06529, loss_concept: 1.06529, batch_time: 3.32152
+2 loss_cls: 1.02281, loss_concept: 1.02281, batch_time: 4.81764
+3 loss_cls: 1.10676, loss_concept: 1.10676, batch_time: 6.23159
+[epoch 35] epoch loss_cls: 1.05847, epoch_loss_concept: 0.00000
+epoch 35 val BMAC: 95.35 ACC: 92.21 | test BMAC: 87.30 ACC: 84.62
+save done
+BMAC: 95.34884/best BMAC: 95.34884, Acc: 92.20779
+Starting epoch 36/100
+0 loss_cls: 1.18569, loss_concept: 1.18569, batch_time: 2.05665
+1 loss_cls: 1.05779, loss_concept: 1.05779, batch_time: 3.44199
+2 loss_cls: 0.99443, loss_concept: 0.99443, batch_time: 4.88096
+3 loss_cls: 1.02961, loss_concept: 1.02961, batch_time: 6.31321
+[epoch 36] epoch loss_cls: 1.06688, epoch_loss_concept: 0.00000
+epoch 36 val BMAC: 94.57 ACC: 90.91 | test BMAC: 84.95 ACC: 82.05
+save done
+BMAC: 94.57364/best BMAC: 95.34884, Acc: 90.90909
+Starting epoch 37/100
+0 loss_cls: 1.02189, loss_concept: 1.02189, batch_time: 2.02683
+1 loss_cls: 0.97862, loss_concept: 0.97862, batch_time: 3.44070
+2 loss_cls: 1.16524, loss_concept: 1.16524, batch_time: 4.85912
+3 loss_cls: 0.96948, loss_concept: 0.96948, batch_time: 6.31714
+[epoch 37] epoch loss_cls: 1.03381, epoch_loss_concept: 0.00000
+epoch 37 val BMAC: 94.57 ACC: 90.91 | test BMAC: 83.97 ACC: 82.05
+save done
+BMAC: 94.57364/best BMAC: 95.34884, Acc: 90.90909
+Starting epoch 38/100
+0 loss_cls: 1.14753, loss_concept: 1.14753, batch_time: 1.98139
+1 loss_cls: 1.06513, loss_concept: 1.06513, batch_time: 3.39613
+2 loss_cls: 1.15908, loss_concept: 1.15908, batch_time: 4.82951
+3 loss_cls: 1.02587, loss_concept: 1.02587, batch_time: 6.24201
+[epoch 38] epoch loss_cls: 1.09940, epoch_loss_concept: 0.00000
+epoch 38 val BMAC: 93.76 ACC: 90.91 | test BMAC: 88.81 ACC: 89.74
+save done
+BMAC: 93.76154/best BMAC: 95.34884, Acc: 90.90909
+Starting epoch 39/100
+0 loss_cls: 1.04723, loss_concept: 1.04723, batch_time: 1.89569
+1 loss_cls: 1.02983, loss_concept: 1.02983, batch_time: 3.28305
+2 loss_cls: 0.97134, loss_concept: 0.97134, batch_time: 4.73947
+3 loss_cls: 1.09370, loss_concept: 1.09370, batch_time: 6.17208
+[epoch 39] epoch loss_cls: 1.03553, epoch_loss_concept: 0.00000
+epoch 39 val BMAC: 94.57 ACC: 90.91 | test BMAC: 87.44 ACC: 84.62
+save done
+BMAC: 94.57364/best BMAC: 95.34884, Acc: 90.90909
+Starting epoch 40/100
+0 loss_cls: 1.00871, loss_concept: 1.00871, batch_time: 1.99156
+1 loss_cls: 0.96483, loss_concept: 0.96483, batch_time: 3.41623
+2 loss_cls: 1.00018, loss_concept: 1.00018, batch_time: 4.83603
+3 loss_cls: 0.98229, loss_concept: 0.98229, batch_time: 6.26493
+[epoch 40] epoch loss_cls: 0.98900, epoch_loss_concept: 0.00000
+epoch 40 val BMAC: 94.57 ACC: 90.91 | test BMAC: 88.96 ACC: 87.18
+save done
+BMAC: 94.57364/best BMAC: 95.34884, Acc: 90.90909
+Starting epoch 41/100
+0 loss_cls: 0.92167, loss_concept: 0.92167, batch_time: 1.87491
+1 loss_cls: 1.01165, loss_concept: 1.01165, batch_time: 3.28809
+2 loss_cls: 1.12897, loss_concept: 1.12897, batch_time: 4.71211
+3 loss_cls: 1.04852, loss_concept: 1.04852, batch_time: 6.15947
+[epoch 41] epoch loss_cls: 1.02770, epoch_loss_concept: 0.00000
+epoch 41 val BMAC: 93.76 ACC: 90.91 | test BMAC: 84.12 ACC: 84.62
+save done
+BMAC: 93.76154/best BMAC: 95.34884, Acc: 90.90909
+Starting epoch 42/100
+0 loss_cls: 1.02603, loss_concept: 1.02603, batch_time: 1.98145
+1 loss_cls: 0.89956, loss_concept: 0.89956, batch_time: 3.39501
+2 loss_cls: 1.16320, loss_concept: 1.16320, batch_time: 4.80924
+3 loss_cls: 1.02183, loss_concept: 1.02183, batch_time: 6.25314
+[epoch 42] epoch loss_cls: 1.02765, epoch_loss_concept: 0.00000
+epoch 42 val BMAC: 89.45 ACC: 88.31 | test BMAC: 83.07 ACC: 83.33
+save done
+BMAC: 89.44544/best BMAC: 95.34884, Acc: 88.31169
+Starting epoch 43/100
+0 loss_cls: 0.97199, loss_concept: 0.97199, batch_time: 1.97937
+1 loss_cls: 1.13733, loss_concept: 1.13733, batch_time: 3.43331
+2 loss_cls: 0.98642, loss_concept: 0.98642, batch_time: 4.94975
+3 loss_cls: 1.15579, loss_concept: 1.15579, batch_time: 6.36951
+[epoch 43] epoch loss_cls: 1.06288, epoch_loss_concept: 0.00000
+epoch 43 val BMAC: 93.02 ACC: 88.31 | test BMAC: 84.05 ACC: 83.33
+save done
+BMAC: 93.02326/best BMAC: 95.34884, Acc: 88.31169
+Starting epoch 44/100
+0 loss_cls: 1.01287, loss_concept: 1.01287, batch_time: 1.97060
+1 loss_cls: 1.04422, loss_concept: 1.04422, batch_time: 3.38337
+2 loss_cls: 1.03111, loss_concept: 1.03111, batch_time: 4.91502
+3 loss_cls: 1.10782, loss_concept: 1.10782, batch_time: 6.31254
+[epoch 44] epoch loss_cls: 1.04901, epoch_loss_concept: 0.00000
+epoch 44 val BMAC: 93.56 ACC: 92.21 | test BMAC: 84.73 ACC: 85.90
+save done
+BMAC: 93.55993/best BMAC: 95.34884, Acc: 92.20779
+Starting epoch 45/100
+0 loss_cls: 0.97534, loss_concept: 0.97534, batch_time: 1.99844
+1 loss_cls: 0.99140, loss_concept: 0.99140, batch_time: 3.41323
+2 loss_cls: 0.98801, loss_concept: 0.98801, batch_time: 4.83374
+3 loss_cls: 1.03211, loss_concept: 1.03211, batch_time: 6.25158
+[epoch 45] epoch loss_cls: 0.99671, epoch_loss_concept: 0.00000
+epoch 45 val BMAC: 94.57 ACC: 90.91 | test BMAC: 87.15 ACC: 87.18
+save done
+BMAC: 94.57364/best BMAC: 95.34884, Acc: 90.90909
+Starting epoch 46/100
+0 loss_cls: 0.93261, loss_concept: 0.93261, batch_time: 1.97585
+1 loss_cls: 1.07814, loss_concept: 1.07814, batch_time: 3.47687
+2 loss_cls: 1.01983, loss_concept: 1.01983, batch_time: 4.85470
+3 loss_cls: 0.97106, loss_concept: 0.97106, batch_time: 6.29145
+[epoch 46] epoch loss_cls: 1.00041, epoch_loss_concept: 0.00000
+epoch 46 val BMAC: 95.35 ACC: 92.21 | test BMAC: 90.47 ACC: 89.74
+save done
+BMAC: 95.34884/best BMAC: 95.34884, Acc: 92.20779
+Starting epoch 47/100
+0 loss_cls: 1.04752, loss_concept: 1.04752, batch_time: 1.89735
+1 loss_cls: 0.99018, loss_concept: 0.99018, batch_time: 3.32964
+2 loss_cls: 0.95939, loss_concept: 0.95939, batch_time: 4.73329
+3 loss_cls: 0.99132, loss_concept: 0.99132, batch_time: 6.24373
+[epoch 47] epoch loss_cls: 0.99710, epoch_loss_concept: 0.00000
+epoch 47 val BMAC: 93.80 ACC: 89.61 | test BMAC: 88.96 ACC: 87.18
+save done
+BMAC: 93.79845/best BMAC: 95.34884, Acc: 89.61039
+Starting epoch 48/100
+0 loss_cls: 1.07872, loss_concept: 1.07872, batch_time: 1.97455
+1 loss_cls: 0.88744, loss_concept: 0.88744, batch_time: 3.41144
+2 loss_cls: 1.06315, loss_concept: 1.06315, batch_time: 4.83017
+3 loss_cls: 0.93921, loss_concept: 0.93921, batch_time: 6.35488
+[epoch 48] epoch loss_cls: 0.99213, epoch_loss_concept: 0.00000
+epoch 48 val BMAC: 93.76 ACC: 90.91 | test BMAC: 88.81 ACC: 89.74
+save done
+BMAC: 93.76154/best BMAC: 95.34884, Acc: 90.90909
+Starting epoch 49/100
+0 loss_cls: 0.91060, loss_concept: 0.91060, batch_time: 1.98443
+1 loss_cls: 1.13417, loss_concept: 1.13417, batch_time: 3.47791
+2 loss_cls: 1.04015, loss_concept: 1.04015, batch_time: 4.89054
+3 loss_cls: 0.94143, loss_concept: 0.94143, batch_time: 6.33270
+[epoch 49] epoch loss_cls: 1.00659, epoch_loss_concept: 0.00000
+epoch 49 val BMAC: 93.02 ACC: 88.31 | test BMAC: 84.88 ACC: 83.33
+save done
+BMAC: 93.02326/best BMAC: 95.34884, Acc: 88.31169
+Starting epoch 50/100
+0 loss_cls: 1.01059, loss_concept: 1.01059, batch_time: 1.89291
+1 loss_cls: 1.03288, loss_concept: 1.03288, batch_time: 3.37029
+2 loss_cls: 0.96562, loss_concept: 0.96562, batch_time: 4.75861
+3 loss_cls: 1.19174, loss_concept: 1.19174, batch_time: 6.27362
+[epoch 50] epoch loss_cls: 1.05021, epoch_loss_concept: 0.00000
+epoch 50 val BMAC: 96.86 ACC: 96.10 | test BMAC: 87.84 ACC: 89.74
+save done
+BMAC: 96.86231/best BMAC: 96.86231, Acc: 96.10390
+Starting epoch 51/100
+0 loss_cls: 0.99446, loss_concept: 0.99446, batch_time: 1.80491
+1 loss_cls: 1.02908, loss_concept: 1.02908, batch_time: 3.23601
+2 loss_cls: 1.02522, loss_concept: 1.02522, batch_time: 4.66225
+3 loss_cls: 0.92045, loss_concept: 0.92045, batch_time: 6.09067
+[epoch 51] epoch loss_cls: 0.99230, epoch_loss_concept: 0.00000
+epoch 51 val BMAC: 93.76 ACC: 90.91 | test BMAC: 86.39 ACC: 85.90
+save done
+BMAC: 93.76154/best BMAC: 96.86231, Acc: 90.90909
+Starting epoch 52/100
+0 loss_cls: 1.01339, loss_concept: 1.01339, batch_time: 1.88367
+1 loss_cls: 1.08551, loss_concept: 1.08551, batch_time: 3.28962
+2 loss_cls: 1.04761, loss_concept: 1.04761, batch_time: 4.70250
+3 loss_cls: 0.86155, loss_concept: 0.86155, batch_time: 6.20298
+[epoch 52] epoch loss_cls: 1.00201, epoch_loss_concept: 0.00000
+epoch 52 val BMAC: 87.66 ACC: 88.31 | test BMAC: 82.02 ACC: 84.62
+save done
+BMAC: 87.65653/best BMAC: 96.86231, Acc: 88.31169
+Starting epoch 53/100
+0 loss_cls: 1.16042, loss_concept: 1.16042, batch_time: 1.93218
+1 loss_cls: 0.99146, loss_concept: 0.99146, batch_time: 3.35200
+2 loss_cls: 0.94307, loss_concept: 0.94307, batch_time: 4.78108
+3 loss_cls: 1.03603, loss_concept: 1.03603, batch_time: 6.20820
+[epoch 53] epoch loss_cls: 1.03275, epoch_loss_concept: 0.00000
+epoch 53 val BMAC: 92.99 ACC: 89.61 | test BMAC: 84.66 ACC: 87.18
+save done
+BMAC: 92.98634/best BMAC: 96.86231, Acc: 89.61039
+Starting epoch 54/100
+0 loss_cls: 0.91073, loss_concept: 0.91073, batch_time: 2.04203
+1 loss_cls: 0.99511, loss_concept: 0.99511, batch_time: 3.43727
+2 loss_cls: 0.91799, loss_concept: 0.91799, batch_time: 4.86626
+3 loss_cls: 1.10547, loss_concept: 1.10547, batch_time: 6.32951
+[epoch 54] epoch loss_cls: 0.98233, epoch_loss_concept: 0.00000
+epoch 54 val BMAC: 96.86 ACC: 96.10 | test BMAC: 80.36 ACC: 84.62
+save done
+BMAC: 96.86231/best BMAC: 96.86231, Acc: 96.10390
+Starting epoch 55/100
+0 loss_cls: 0.98887, loss_concept: 0.98887, batch_time: 2.01094
+1 loss_cls: 1.00515, loss_concept: 1.00515, batch_time: 3.44640
+2 loss_cls: 0.89197, loss_concept: 0.89197, batch_time: 4.89331
+3 loss_cls: 0.96790, loss_concept: 0.96790, batch_time: 6.30496
+[epoch 55] epoch loss_cls: 0.96347, epoch_loss_concept: 0.00000
+epoch 55 val BMAC: 93.76 ACC: 90.91 | test BMAC: 81.49 ACC: 84.62
+save done
+BMAC: 93.76154/best BMAC: 96.86231, Acc: 90.90909
+Starting epoch 56/100
+0 loss_cls: 0.97165, loss_concept: 0.97165, batch_time: 2.02668
+1 loss_cls: 0.95887, loss_concept: 0.95887, batch_time: 3.43299
+2 loss_cls: 1.02097, loss_concept: 1.02097, batch_time: 4.85725
+3 loss_cls: 0.85689, loss_concept: 0.85689, batch_time: 6.28690
+[epoch 56] epoch loss_cls: 0.95210, epoch_loss_concept: 0.00000
+epoch 56 val BMAC: 94.54 ACC: 92.21 | test BMAC: 86.32 ACC: 87.18
+save done
+BMAC: 94.53673/best BMAC: 96.86231, Acc: 92.20779
+Starting epoch 57/100
+0 loss_cls: 0.95722, loss_concept: 0.95722, batch_time: 2.01274
+1 loss_cls: 1.01905, loss_concept: 1.01905, batch_time: 3.44863
+2 loss_cls: 0.99899, loss_concept: 0.99899, batch_time: 4.86683
+3 loss_cls: 0.85940, loss_concept: 0.85940, batch_time: 6.30542
+[epoch 57] epoch loss_cls: 0.95866, epoch_loss_concept: 0.00000
+epoch 57 val BMAC: 95.31 ACC: 93.51 | test BMAC: 86.32 ACC: 87.18
+save done
+BMAC: 95.31192/best BMAC: 96.86231, Acc: 93.50649
+Starting epoch 58/100
+0 loss_cls: 0.90815, loss_concept: 0.90815, batch_time: 1.99273
+1 loss_cls: 1.02927, loss_concept: 1.02927, batch_time: 3.39199
+2 loss_cls: 0.93414, loss_concept: 0.93414, batch_time: 4.92124
+3 loss_cls: 0.83380, loss_concept: 0.83380, batch_time: 6.38960
+[epoch 58] epoch loss_cls: 0.92634, epoch_loss_concept: 0.00000
+epoch 58 val BMAC: 95.31 ACC: 93.51 | test BMAC: 87.91 ACC: 88.46
+save done
+BMAC: 95.31192/best BMAC: 96.86231, Acc: 93.50649
+Starting epoch 59/100
+0 loss_cls: 0.89839, loss_concept: 0.89839, batch_time: 1.88394
+1 loss_cls: 0.86839, loss_concept: 0.86839, batch_time: 3.29566
+2 loss_cls: 0.97086, loss_concept: 0.97086, batch_time: 4.72981
+3 loss_cls: 0.98712, loss_concept: 0.98712, batch_time: 6.14512
+[epoch 59] epoch loss_cls: 0.93119, epoch_loss_concept: 0.00000
+epoch 59 val BMAC: 94.54 ACC: 92.21 | test BMAC: 89.50 ACC: 89.74
+save done
+BMAC: 94.53673/best BMAC: 96.86231, Acc: 92.20779
+Starting epoch 60/100
+0 loss_cls: 1.00031, loss_concept: 1.00031, batch_time: 1.99524
+1 loss_cls: 1.02049, loss_concept: 1.02049, batch_time: 3.40980
+2 loss_cls: 0.93943, loss_concept: 0.93943, batch_time: 4.83568
+3 loss_cls: 0.83319, loss_concept: 0.83319, batch_time: 6.25211
+[epoch 60] epoch loss_cls: 0.94836, epoch_loss_concept: 0.00000
+epoch 60 val BMAC: 94.30 ACC: 94.81 | test BMAC: 83.76 ACC: 85.90
+save done
+BMAC: 94.29821/best BMAC: 96.86231, Acc: 94.80519
+Starting epoch 61/100
+0 loss_cls: 0.91632, loss_concept: 0.91632, batch_time: 2.01060
+1 loss_cls: 0.83502, loss_concept: 0.83502, batch_time: 3.42151
+2 loss_cls: 1.03440, loss_concept: 1.03440, batch_time: 4.83731
+3 loss_cls: 0.99967, loss_concept: 0.99967, batch_time: 6.35013
+[epoch 61] epoch loss_cls: 0.94635, epoch_loss_concept: 0.00000
+epoch 61 val BMAC: 96.86 ACC: 96.10 | test BMAC: 87.91 ACC: 88.46
+save done
+BMAC: 96.86231/best BMAC: 96.86231, Acc: 96.10390
+Starting epoch 62/100
+0 loss_cls: 0.84288, loss_concept: 0.84288, batch_time: 1.82151
+1 loss_cls: 0.87034, loss_concept: 0.87034, batch_time: 3.21956
+2 loss_cls: 0.98259, loss_concept: 0.98259, batch_time: 4.64066
+3 loss_cls: 0.95465, loss_concept: 0.95465, batch_time: 6.05739
+[epoch 62] epoch loss_cls: 0.91261, epoch_loss_concept: 0.00000
+epoch 62 val BMAC: 96.09 ACC: 94.81 | test BMAC: 91.30 ACC: 89.74
+save done
+BMAC: 96.08712/best BMAC: 96.86231, Acc: 94.80519
+Starting epoch 63/100
+0 loss_cls: 0.87521, loss_concept: 0.87521, batch_time: 2.01784
+1 loss_cls: 0.96738, loss_concept: 0.96738, batch_time: 3.42546
+2 loss_cls: 0.93559, loss_concept: 0.93559, batch_time: 4.85950
+3 loss_cls: 0.89811, loss_concept: 0.89811, batch_time: 6.28962
+[epoch 63] epoch loss_cls: 0.91907, epoch_loss_concept: 0.00000
+epoch 63 val BMAC: 95.31 ACC: 93.51 | test BMAC: 86.47 ACC: 87.18
+save done
+BMAC: 95.31192/best BMAC: 96.86231, Acc: 93.50649
+Starting epoch 64/100
+0 loss_cls: 0.90460, loss_concept: 0.90460, batch_time: 2.03019
+1 loss_cls: 0.91898, loss_concept: 0.91898, batch_time: 3.43254
+2 loss_cls: 0.96164, loss_concept: 0.96164, batch_time: 4.81708
+3 loss_cls: 0.81342, loss_concept: 0.81342, batch_time: 6.35158
+[epoch 64] epoch loss_cls: 0.89966, epoch_loss_concept: 0.00000
+epoch 64 val BMAC: 96.09 ACC: 94.81 | test BMAC: 87.30 ACC: 87.18
+save done
+BMAC: 96.08712/best BMAC: 96.86231, Acc: 94.80519
+Starting epoch 65/100
+0 loss_cls: 0.88505, loss_concept: 0.88505, batch_time: 1.95388
+1 loss_cls: 0.87635, loss_concept: 0.87635, batch_time: 3.35471
+2 loss_cls: 0.86739, loss_concept: 0.86739, batch_time: 4.78174
+3 loss_cls: 0.91041, loss_concept: 0.91041, batch_time: 6.21383
+[epoch 65] epoch loss_cls: 0.88480, epoch_loss_concept: 0.00000
+epoch 65 val BMAC: 95.31 ACC: 93.51 | test BMAC: 86.47 ACC: 87.18
+save done
+BMAC: 95.31192/best BMAC: 96.86231, Acc: 93.50649
+Starting epoch 66/100
+0 loss_cls: 0.97649, loss_concept: 0.97649, batch_time: 2.04503
+1 loss_cls: 0.90591, loss_concept: 0.90591, batch_time: 3.46499
+2 loss_cls: 0.88672, loss_concept: 0.88672, batch_time: 4.90130
+3 loss_cls: 0.92079, loss_concept: 0.92079, batch_time: 6.32033
+[epoch 66] epoch loss_cls: 0.92247, epoch_loss_concept: 0.00000
+epoch 66 val BMAC: 95.31 ACC: 93.51 | test BMAC: 83.90 ACC: 85.90
+save done
+BMAC: 95.31192/best BMAC: 96.86231, Acc: 93.50649
+Starting epoch 67/100
+0 loss_cls: 0.86465, loss_concept: 0.86465, batch_time: 2.00798
+1 loss_cls: 0.95653, loss_concept: 0.95653, batch_time: 3.42868
+2 loss_cls: 0.76905, loss_concept: 0.76905, batch_time: 4.83999
+3 loss_cls: 1.11119, loss_concept: 1.11119, batch_time: 6.25069
+[epoch 67] epoch loss_cls: 0.92535, epoch_loss_concept: 0.00000
+epoch 67 val BMAC: 96.09 ACC: 94.81 | test BMAC: 83.90 ACC: 85.90
+save done
+BMAC: 96.08712/best BMAC: 96.86231, Acc: 94.80519
+Starting epoch 68/100
+0 loss_cls: 0.88536, loss_concept: 0.88536, batch_time: 1.89353
+1 loss_cls: 0.92857, loss_concept: 0.92857, batch_time: 3.29413
+2 loss_cls: 0.97839, loss_concept: 0.97839, batch_time: 4.73029
+3 loss_cls: 0.88344, loss_concept: 0.88344, batch_time: 6.14822
+[epoch 68] epoch loss_cls: 0.91894, epoch_loss_concept: 0.00000
+epoch 68 val BMAC: 96.86 ACC: 96.10 | test BMAC: 85.35 ACC: 87.18
+save done
+BMAC: 96.86231/best BMAC: 96.86231, Acc: 96.10390
+Starting epoch 69/100
+0 loss_cls: 0.89095, loss_concept: 0.89095, batch_time: 1.89526
+1 loss_cls: 0.87537, loss_concept: 0.87537, batch_time: 3.35310
+2 loss_cls: 0.90023, loss_concept: 0.90023, batch_time: 4.75906
+3 loss_cls: 0.98379, loss_concept: 0.98379, batch_time: 6.16465
+[epoch 69] epoch loss_cls: 0.91258, epoch_loss_concept: 0.00000
+epoch 69 val BMAC: 96.86 ACC: 96.10 | test BMAC: 85.49 ACC: 87.18
+save done
+BMAC: 96.86231/best BMAC: 96.86231, Acc: 96.10390
+Starting epoch 70/100
+0 loss_cls: 0.96854, loss_concept: 0.96854, batch_time: 2.09335
+1 loss_cls: 0.90727, loss_concept: 0.90727, batch_time: 3.55222
+2 loss_cls: 0.90895, loss_concept: 0.90895, batch_time: 4.96349
+3 loss_cls: 0.90432, loss_concept: 0.90432, batch_time: 6.39692
+[epoch 70] epoch loss_cls: 0.92227, epoch_loss_concept: 0.00000
+epoch 70 val BMAC: 93.76 ACC: 90.91 | test BMAC: 86.47 ACC: 87.18
+save done
+BMAC: 93.76154/best BMAC: 96.86231, Acc: 90.90909
+Starting epoch 71/100
+0 loss_cls: 0.90494, loss_concept: 0.90494, batch_time: 2.04530
+1 loss_cls: 0.95092, loss_concept: 0.95092, batch_time: 3.47016
+2 loss_cls: 0.73824, loss_concept: 0.73824, batch_time: 4.89428
+3 loss_cls: 0.96270, loss_concept: 0.96270, batch_time: 6.31116
+[epoch 71] epoch loss_cls: 0.88920, epoch_loss_concept: 0.00000
+epoch 71 val BMAC: 96.09 ACC: 94.81 | test BMAC: 83.98 ACC: 84.62
+save done
+BMAC: 96.08712/best BMAC: 96.86231, Acc: 94.80519
+Starting epoch 72/100
+0 loss_cls: 0.87273, loss_concept: 0.87273, batch_time: 1.89093
+1 loss_cls: 0.81658, loss_concept: 0.81658, batch_time: 3.29480
+2 loss_cls: 0.89670, loss_concept: 0.89670, batch_time: 4.72722
+3 loss_cls: 0.94047, loss_concept: 0.94047, batch_time: 6.16254
+[epoch 72] epoch loss_cls: 0.88162, epoch_loss_concept: 0.00000
+epoch 72 val BMAC: 97.64 ACC: 97.40 | test BMAC: 84.73 ACC: 85.90
+save done
+BMAC: 97.63750/best BMAC: 97.63750, Acc: 97.40260
+Starting epoch 73/100
+0 loss_cls: 0.83024, loss_concept: 0.83024, batch_time: 1.85560
+1 loss_cls: 0.85983, loss_concept: 0.85983, batch_time: 3.26451
+2 loss_cls: 0.97387, loss_concept: 0.97387, batch_time: 4.68560
+3 loss_cls: 0.90764, loss_concept: 0.90764, batch_time: 6.10416
+[epoch 73] epoch loss_cls: 0.89290, epoch_loss_concept: 0.00000
+epoch 73 val BMAC: 95.31 ACC: 93.51 | test BMAC: 84.95 ACC: 84.62
+save done
+BMAC: 95.31192/best BMAC: 97.63750, Acc: 93.50649
+Starting epoch 74/100
+0 loss_cls: 0.96229, loss_concept: 0.96229, batch_time: 1.97364
+1 loss_cls: 0.97798, loss_concept: 0.97798, batch_time: 3.37839
+2 loss_cls: 0.81388, loss_concept: 0.81388, batch_time: 4.82353
+3 loss_cls: 0.87468, loss_concept: 0.87468, batch_time: 6.28081
+[epoch 74] epoch loss_cls: 0.90721, epoch_loss_concept: 0.00000
+epoch 74 val BMAC: 93.76 ACC: 90.91 | test BMAC: 88.74 ACC: 88.46
+save done
+BMAC: 93.76154/best BMAC: 97.63750, Acc: 90.90909
+Starting epoch 75/100
+0 loss_cls: 0.88875, loss_concept: 0.88875, batch_time: 2.00348
+1 loss_cls: 0.97401, loss_concept: 0.97401, batch_time: 3.47979
+2 loss_cls: 0.93379, loss_concept: 0.93379, batch_time: 4.89484
+3 loss_cls: 0.89008, loss_concept: 0.89008, batch_time: 6.39789
+[epoch 75] epoch loss_cls: 0.92166, epoch_loss_concept: 0.00000
+epoch 75 val BMAC: 93.72 ACC: 92.21 | test BMAC: 84.73 ACC: 85.90
+save done
+BMAC: 93.72462/best BMAC: 97.63750, Acc: 92.20779
+Starting epoch 76/100
+0 loss_cls: 0.89503, loss_concept: 0.89503, batch_time: 1.99998
+1 loss_cls: 0.81204, loss_concept: 0.81204, batch_time: 3.41745
+2 loss_cls: 0.97461, loss_concept: 0.97461, batch_time: 4.85446
+3 loss_cls: 0.90670, loss_concept: 0.90670, batch_time: 6.26991
+[epoch 76] epoch loss_cls: 0.89709, epoch_loss_concept: 0.00000
+epoch 76 val BMAC: 95.31 ACC: 93.51 | test BMAC: 88.06 ACC: 88.46
+save done
+BMAC: 95.31192/best BMAC: 97.63750, Acc: 93.50649
+Starting epoch 77/100
+0 loss_cls: 0.86293, loss_concept: 0.86293, batch_time: 2.01816
+1 loss_cls: 0.94264, loss_concept: 0.94264, batch_time: 3.42553
+2 loss_cls: 0.88536, loss_concept: 0.88536, batch_time: 4.86064
+3 loss_cls: 0.81025, loss_concept: 0.81025, batch_time: 6.27912
+[epoch 77] epoch loss_cls: 0.87529, epoch_loss_concept: 0.00000
+epoch 77 val BMAC: 93.76 ACC: 90.91 | test BMAC: 86.47 ACC: 87.18
+save done
+BMAC: 93.76154/best BMAC: 97.63750, Acc: 90.90909
+Starting epoch 78/100
+0 loss_cls: 0.86305, loss_concept: 0.86305, batch_time: 2.05494
+1 loss_cls: 0.86312, loss_concept: 0.86312, batch_time: 3.53040
+2 loss_cls: 0.95567, loss_concept: 0.95567, batch_time: 5.03240
+3 loss_cls: 0.89228, loss_concept: 0.89228, batch_time: 6.43885
+[epoch 78] epoch loss_cls: 0.89353, epoch_loss_concept: 0.00000
+epoch 78 val BMAC: 95.31 ACC: 93.51 | test BMAC: 88.06 ACC: 88.46
+save done
+BMAC: 95.31192/best BMAC: 97.63750, Acc: 93.50649
+Starting epoch 79/100
+0 loss_cls: 0.89367, loss_concept: 0.89367, batch_time: 1.85514
+1 loss_cls: 0.91621, loss_concept: 0.91621, batch_time: 3.26963
+2 loss_cls: 0.88503, loss_concept: 0.88503, batch_time: 4.69538
+3 loss_cls: 0.81336, loss_concept: 0.81336, batch_time: 6.11627
+[epoch 79] epoch loss_cls: 0.87707, epoch_loss_concept: 0.00000
+epoch 79 val BMAC: 95.31 ACC: 93.51 | test BMAC: 85.49 ACC: 87.18
+save done
+BMAC: 95.31192/best BMAC: 97.63750, Acc: 93.50649
+Starting epoch 80/100
+0 loss_cls: 0.91953, loss_concept: 0.91953, batch_time: 1.85670
+1 loss_cls: 0.91272, loss_concept: 0.91272, batch_time: 3.32011
+2 loss_cls: 0.82319, loss_concept: 0.82319, batch_time: 4.73642
+3 loss_cls: 0.90051, loss_concept: 0.90051, batch_time: 6.14729
+[epoch 80] epoch loss_cls: 0.88899, epoch_loss_concept: 0.00000
+epoch 80 val BMAC: 96.86 ACC: 96.10 | test BMAC: 88.74 ACC: 88.46
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 81/100
+0 loss_cls: 0.83989, loss_concept: 0.83989, batch_time: 2.05233
+1 loss_cls: 1.01023, loss_concept: 1.01023, batch_time: 3.45961
+2 loss_cls: 0.83032, loss_concept: 0.83032, batch_time: 4.85730
+3 loss_cls: 0.89459, loss_concept: 0.89459, batch_time: 6.27319
+[epoch 81] epoch loss_cls: 0.89376, epoch_loss_concept: 0.00000
+epoch 81 val BMAC: 96.86 ACC: 96.10 | test BMAC: 85.56 ACC: 85.90
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 82/100
+0 loss_cls: 0.93453, loss_concept: 0.93453, batch_time: 1.97982
+1 loss_cls: 0.90177, loss_concept: 0.90177, batch_time: 3.39430
+2 loss_cls: 0.91246, loss_concept: 0.91246, batch_time: 4.90464
+3 loss_cls: 0.85348, loss_concept: 0.85348, batch_time: 6.37174
+[epoch 82] epoch loss_cls: 0.90056, epoch_loss_concept: 0.00000
+epoch 82 val BMAC: 96.86 ACC: 96.10 | test BMAC: 88.89 ACC: 88.46
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 83/100
+0 loss_cls: 0.82246, loss_concept: 0.82246, batch_time: 2.08656
+1 loss_cls: 0.95631, loss_concept: 0.95631, batch_time: 3.53621
+2 loss_cls: 0.88153, loss_concept: 0.88153, batch_time: 4.96379
+3 loss_cls: 0.84493, loss_concept: 0.84493, batch_time: 6.36521
+[epoch 83] epoch loss_cls: 0.87631, epoch_loss_concept: 0.00000
+epoch 83 val BMAC: 94.54 ACC: 92.21 | test BMAC: 92.82 ACC: 92.31
+save done
+BMAC: 94.53673/best BMAC: 97.63750, Acc: 92.20779
+Starting epoch 84/100
+0 loss_cls: 0.86283, loss_concept: 0.86283, batch_time: 1.96605
+1 loss_cls: 0.87951, loss_concept: 0.87951, batch_time: 3.50057
+2 loss_cls: 0.96030, loss_concept: 0.96030, batch_time: 4.90648
+3 loss_cls: 0.87063, loss_concept: 0.87063, batch_time: 6.33168
+[epoch 84] epoch loss_cls: 0.89332, epoch_loss_concept: 0.00000
+epoch 84 val BMAC: 95.31 ACC: 93.51 | test BMAC: 92.06 ACC: 91.03
+save done
+BMAC: 95.31192/best BMAC: 97.63750, Acc: 93.50649
+Starting epoch 85/100
+0 loss_cls: 0.84875, loss_concept: 0.84875, batch_time: 1.86748
+1 loss_cls: 0.97284, loss_concept: 0.97284, batch_time: 3.31200
+2 loss_cls: 0.91717, loss_concept: 0.91717, batch_time: 4.72760
+3 loss_cls: 0.87741, loss_concept: 0.87741, batch_time: 6.15539
+[epoch 85] epoch loss_cls: 0.90404, epoch_loss_concept: 0.00000
+epoch 85 val BMAC: 95.31 ACC: 93.51 | test BMAC: 90.47 ACC: 89.74
+save done
+BMAC: 95.31192/best BMAC: 97.63750, Acc: 93.50649
+Starting epoch 86/100
+0 loss_cls: 0.79864, loss_concept: 0.79864, batch_time: 1.87666
+1 loss_cls: 0.84192, loss_concept: 0.84192, batch_time: 3.30795
+2 loss_cls: 0.91477, loss_concept: 0.91477, batch_time: 4.74044
+3 loss_cls: 0.97728, loss_concept: 0.97728, batch_time: 6.16256
+[epoch 86] epoch loss_cls: 0.88315, epoch_loss_concept: 0.00000
+epoch 86 val BMAC: 94.54 ACC: 92.21 | test BMAC: 91.23 ACC: 91.03
+save done
+BMAC: 94.53673/best BMAC: 97.63750, Acc: 92.20779
+Starting epoch 87/100
+0 loss_cls: 0.82232, loss_concept: 0.82232, batch_time: 2.08310
+1 loss_cls: 0.88530, loss_concept: 0.88530, batch_time: 3.48736
+2 loss_cls: 0.94653, loss_concept: 0.94653, batch_time: 4.92139
+3 loss_cls: 0.90607, loss_concept: 0.90607, batch_time: 6.34598
+[epoch 87] epoch loss_cls: 0.89005, epoch_loss_concept: 0.00000
+epoch 87 val BMAC: 95.31 ACC: 93.51 | test BMAC: 88.81 ACC: 89.74
+save done
+BMAC: 95.31192/best BMAC: 97.63750, Acc: 93.50649
+Starting epoch 88/100
+0 loss_cls: 0.92922, loss_concept: 0.92922, batch_time: 2.02291
+1 loss_cls: 0.78088, loss_concept: 0.78088, batch_time: 3.44028
+2 loss_cls: 0.84188, loss_concept: 0.84188, batch_time: 4.86776
+3 loss_cls: 0.90696, loss_concept: 0.90696, batch_time: 6.29215
+[epoch 88] epoch loss_cls: 0.86473, epoch_loss_concept: 0.00000
+epoch 88 val BMAC: 96.86 ACC: 96.10 | test BMAC: 85.64 ACC: 87.18
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 89/100
+0 loss_cls: 0.89158, loss_concept: 0.89158, batch_time: 1.99139
+1 loss_cls: 0.91345, loss_concept: 0.91345, batch_time: 3.41927
+2 loss_cls: 0.86154, loss_concept: 0.86154, batch_time: 4.84481
+3 loss_cls: 0.86914, loss_concept: 0.86914, batch_time: 6.26836
+[epoch 89] epoch loss_cls: 0.88393, epoch_loss_concept: 0.00000
+epoch 89 val BMAC: 96.86 ACC: 96.10 | test BMAC: 87.08 ACC: 88.46
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 90/100
+0 loss_cls: 0.87412, loss_concept: 0.87412, batch_time: 1.91739
+1 loss_cls: 0.86660, loss_concept: 0.86660, batch_time: 3.31694
+2 loss_cls: 0.98115, loss_concept: 0.98115, batch_time: 4.76177
+3 loss_cls: 0.85928, loss_concept: 0.85928, batch_time: 6.18378
+[epoch 90] epoch loss_cls: 0.89529, epoch_loss_concept: 0.00000
+epoch 90 val BMAC: 96.09 ACC: 94.81 | test BMAC: 88.67 ACC: 89.74
+save done
+BMAC: 96.08712/best BMAC: 97.63750, Acc: 94.80519
+Starting epoch 91/100
+0 loss_cls: 0.94388, loss_concept: 0.94388, batch_time: 1.99145
+1 loss_cls: 0.88418, loss_concept: 0.88418, batch_time: 3.42140
+2 loss_cls: 0.81855, loss_concept: 0.81855, batch_time: 4.84803
+3 loss_cls: 0.94983, loss_concept: 0.94983, batch_time: 6.26189
+[epoch 91] epoch loss_cls: 0.89911, epoch_loss_concept: 0.00000
+epoch 91 val BMAC: 96.09 ACC: 94.81 | test BMAC: 90.25 ACC: 91.03
+save done
+BMAC: 96.08712/best BMAC: 97.63750, Acc: 94.80519
+Starting epoch 92/100
+0 loss_cls: 0.88468, loss_concept: 0.88468, batch_time: 1.98526
+1 loss_cls: 0.86811, loss_concept: 0.86811, batch_time: 3.39228
+2 loss_cls: 0.93703, loss_concept: 0.93703, batch_time: 4.82427
+3 loss_cls: 0.82917, loss_concept: 0.82917, batch_time: 6.24954
+[epoch 92] epoch loss_cls: 0.87975, epoch_loss_concept: 0.00000
+epoch 92 val BMAC: 96.09 ACC: 94.81 | test BMAC: 88.74 ACC: 88.46
+save done
+BMAC: 96.08712/best BMAC: 97.63750, Acc: 94.80519
+Starting epoch 93/100
+0 loss_cls: 0.85630, loss_concept: 0.85630, batch_time: 1.87680
+1 loss_cls: 0.85503, loss_concept: 0.85503, batch_time: 3.22685
+2 loss_cls: 0.98500, loss_concept: 0.98500, batch_time: 4.67885
+3 loss_cls: 0.80066, loss_concept: 0.80066, batch_time: 6.09272
+[epoch 93] epoch loss_cls: 0.87425, epoch_loss_concept: 0.00000
+epoch 93 val BMAC: 96.09 ACC: 94.81 | test BMAC: 92.82 ACC: 92.31
+save done
+BMAC: 96.08712/best BMAC: 97.63750, Acc: 94.80519
+Starting epoch 94/100
+0 loss_cls: 0.90338, loss_concept: 0.90338, batch_time: 2.60967
+1 loss_cls: 0.93661, loss_concept: 0.93661, batch_time: 4.56404
+2 loss_cls: 0.96391, loss_concept: 0.96391, batch_time: 6.51832
+3 loss_cls: 0.77240, loss_concept: 0.77240, batch_time: 8.60228
+[epoch 94] epoch loss_cls: 0.89408, epoch_loss_concept: 0.00000
+epoch 94 val BMAC: 96.09 ACC: 94.81 | test BMAC: 91.23 ACC: 91.03
+save done
+BMAC: 96.08712/best BMAC: 97.63750, Acc: 94.80519
+Starting epoch 95/100
+0 loss_cls: 0.92263, loss_concept: 0.92263, batch_time: 2.58370
+1 loss_cls: 0.85424, loss_concept: 0.85424, batch_time: 4.56510
+2 loss_cls: 0.97197, loss_concept: 0.97197, batch_time: 6.61507
+3 loss_cls: 0.89826, loss_concept: 0.89826, batch_time: 8.56440
+[epoch 95] epoch loss_cls: 0.91178, epoch_loss_concept: 0.00000
+epoch 95 val BMAC: 96.86 ACC: 96.10 | test BMAC: 88.67 ACC: 89.74
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 96/100
+0 loss_cls: 0.98849, loss_concept: 0.98849, batch_time: 2.60875
+1 loss_cls: 0.86686, loss_concept: 0.86686, batch_time: 4.55015
+2 loss_cls: 0.91181, loss_concept: 0.91181, batch_time: 6.52477
+3 loss_cls: 0.84902, loss_concept: 0.84902, batch_time: 8.47706
+[epoch 96] epoch loss_cls: 0.90405, epoch_loss_concept: 0.00000
+epoch 96 val BMAC: 96.86 ACC: 96.10 | test BMAC: 87.08 ACC: 88.46
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 97/100
+0 loss_cls: 1.02919, loss_concept: 1.02919, batch_time: 2.61200
+1 loss_cls: 0.88482, loss_concept: 0.88482, batch_time: 4.55501
+2 loss_cls: 0.76748, loss_concept: 0.76748, batch_time: 6.53006
+3 loss_cls: 0.84660, loss_concept: 0.84660, batch_time: 8.51900
+[epoch 97] epoch loss_cls: 0.88202, epoch_loss_concept: 0.00000
+epoch 97 val BMAC: 96.86 ACC: 96.10 | test BMAC: 87.08 ACC: 88.46
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 98/100
+0 loss_cls: 0.80340, loss_concept: 0.80340, batch_time: 2.62152
+1 loss_cls: 0.82087, loss_concept: 0.82087, batch_time: 4.60259
+2 loss_cls: 0.89521, loss_concept: 0.89521, batch_time: 6.57489
+3 loss_cls: 0.90436, loss_concept: 0.90436, batch_time: 8.54190
+[epoch 98] epoch loss_cls: 0.85596, epoch_loss_concept: 0.00000
+epoch 98 val BMAC: 96.86 ACC: 96.10 | test BMAC: 87.08 ACC: 88.46
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 99/100
+0 loss_cls: 0.81882, loss_concept: 0.81882, batch_time: 2.62489
+1 loss_cls: 0.87584, loss_concept: 0.87584, batch_time: 4.58787
+2 loss_cls: 1.06286, loss_concept: 1.06286, batch_time: 6.56762
+3 loss_cls: 0.88504, loss_concept: 0.88504, batch_time: 8.55712
+[epoch 99] epoch loss_cls: 0.91064, epoch_loss_concept: 0.00000
+epoch 99 val BMAC: 96.86 ACC: 96.10 | test BMAC: 87.08 ACC: 88.46
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+Starting epoch 100/100
+0 loss_cls: 0.81930, loss_concept: 0.81930, batch_time: 2.60128
+1 loss_cls: 0.75755, loss_concept: 0.75755, batch_time: 4.61333
+2 loss_cls: 0.94485, loss_concept: 0.94485, batch_time: 6.57136
+3 loss_cls: 0.94167, loss_concept: 0.94167, batch_time: 8.55972
+[epoch 100] epoch loss_cls: 0.86584, epoch_loss_concept: 0.00000
+epoch 100 val BMAC: 96.86 ACC: 96.10 | test BMAC: 87.08 ACC: 88.46
+save done
+BMAC: 96.86231/best BMAC: 97.63750, Acc: 96.10390
+RESULT {"epoch": 72, "val_BMAC": 97.6375046142488, "val_ACC": 97.40259740259741, "test_BMAC": 84.73470973470972, "test_ACC": 85.8974358974359, "last_test_BMAC": 87.07958707958707, "last_test_ACC": 88.46153846153847, "seed": 1, "flag": 3, "unique_name": "rescg_f3_seed1", "rescg_gamma": 1.0774928331375122}
+done

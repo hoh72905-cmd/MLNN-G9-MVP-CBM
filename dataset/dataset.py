@@ -154,3 +154,66 @@ class SkinDataset(Dataset):
         img = img.squeeze(0)
 
         return img
+
+
+class busiDataset(SkinDataset):
+    """BUSI breast ultrasound (normal / benign / malignant).
+
+    Not part of the official release: built to mirror SkinDataset, i.e. the
+    same per-class 5-fold split (rng seed 29, fold = flag), with the held-out
+    fold cut in half into val and test. Expects dataList.npy / labelList.npy
+    from dataset_utils/build_busi_npy.py.
+    """
+    num_class = 3
+
+    def __init__(self, dataset_dir, mode='train', transforms=None, flag=0, debug=False, config=None, return_concept_label=False):
+        self.mode = mode
+        if debug:
+            dataset_dir = dataset_dir + 'debug'
+        print(dataset_dir)
+        self.dataset_dir = dataset_dir
+        self.transforms = transforms
+        self.flag = flag
+        self.args = config
+        self.return_concept_label = return_concept_label
+
+        print('start loading %s dataset' % mode)
+
+        data = np.load(dataset_dir + 'dataList.npy', mmap_mode='r', allow_pickle=False)
+        label = np.load(dataset_dir + 'labelList.npy', mmap_mode='r', allow_pickle=False)
+
+        rng = np.random.default_rng(29)
+        shuffled_indices = rng.permutation(data.shape[0])
+
+        self.dataList = data
+        self.labelList = label
+        shuffled_label = label[shuffled_indices]
+        self.origin_size = [data.shape[1], data.shape[2]]
+
+        index_list = np.zeros((0), dtype=np.int64)
+        for i in range(self.num_class):
+            print('load class %d' % i)
+            num = (shuffled_label == i).sum() // 5
+            index = np.where(shuffled_label == i)[0]
+            test_index = index[num * flag:num * (flag + 1)]
+            train_index = np.array(sorted(set(index) - set(test_index)))
+            num_val = len(test_index) // 2
+            if self.mode == 'train':
+                index_list = np.concatenate((index_list, shuffled_indices[train_index]), axis=0)
+            elif self.mode == 'val':
+                index_list = np.concatenate((index_list, shuffled_indices[test_index[:num_val]]), axis=0)
+            else:
+                index_list = np.concatenate((index_list, shuffled_indices[test_index[num_val:]]), axis=0)
+        self.index_list = index_list
+
+        # Concept index per attribute, in the order of concept_dict['busi']:
+        # Echogenicity, Shape, Margin, Orientation, Posterior_Features, Surrounding_Tissue.
+        # Not released by the authors: a class-level BI-RADS prototype. In the
+        # official training loop this term is weighted by 1/(1000 * n_attr).
+        self.concept_label_map = [
+            [2, 0, 0, 0, 1, 0],  # normal: isoechoic, oval, circumscribed, parallel, no change, normal tissue
+            [1, 0, 0, 0, 0, 1],  # benign: hypoechoic, oval, circumscribed, parallel, enhancement, minimal change
+            [1, 4, 4, 1, 2, 4],  # malignant: hypoechoic, irregular, spiculated, not parallel, shadowing, distortion
+        ]
+
+        print('load done, %d images' % len(self.index_list))

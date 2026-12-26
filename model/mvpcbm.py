@@ -5,6 +5,7 @@ import numpy as np
 from open_clip import create_model_from_pretrained, get_tokenizer
 from torchvision import transforms
 from .utils import FFN
+from .rescg import ResConceptGraph, ResConceptGraphV4
 from einops import rearrange
 import pdb
 
@@ -641,7 +642,25 @@ class mvpcbm(nn.Module):
             param.requires_grad = True
         
         self.visual_tokens.requires_grad = True
-    
+
+        # Block [3] Res-CG (proposal). Off by default: the official MVP-CBM is unchanged.
+        # Initialised under a forked RNG so that turning it on does not change the
+        # random init of anything else (paired comparison with the baseline).
+        self.use_rescg = bool(getattr(config, 'rescg', False))
+        if self.use_rescg:
+            with torch.random.fork_rng(devices=[]):
+                torch.manual_seed(getattr(config, 'seed', None) or 0)
+                self.rescg = ResConceptGraph(num_concepts, rank=getattr(config, 'rescg_rank', 8))
+
+        # Block [3] Res-CG v4 (final): normalised residual concept graph.
+        self.use_rescg4 = bool(getattr(config, 'rescg4', False))
+        assert not (self.use_rescg and self.use_rescg4), 'use either --rescg or --rescg4'
+        if self.use_rescg4:
+            with torch.random.fork_rng(devices=[]):
+                torch.manual_seed(getattr(config, 'seed', None) or 0)
+                self.rescg4 = ResConceptGraphV4(num_concepts, rank=getattr(config, 'rescg_rank', 8))
+
+
     def get_backbone_params(self):
         return self.model.visual.trunk.parameters()
     def get_bridge_params(self):
@@ -659,6 +678,13 @@ class mvpcbm(nn.Module):
         for param in self.cls_head.parameters():
             param_list.append(param)
         return param_list
+
+    def get_rescg_params(self):
+        if self.use_rescg:
+            return list(self.rescg.parameters())
+        if self.use_rescg4:
+            return list(self.rescg4.parameters())
+        return []
 
 
     def forward(self, imgs):
@@ -718,7 +744,12 @@ class mvpcbm(nn.Module):
             image_logits_dict[key] = image_logits[:, idx]
             idx += 1
         
-        cls_logits = self.cls_head(image_logits)
+        if self.use_rescg:
+            cls_logits = self.cls_head(self.rescg(image_logits))
+        elif self.use_rescg4:
+            cls_logits = self.cls_head(self.rescg4(image_logits))
+        else:
+            cls_logits = self.cls_head(image_logits)
 
         return cls_logits, image_logits_dict, reg_loss
            

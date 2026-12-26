@@ -1,0 +1,206 @@
+=====================================================================================
+ MVP-CBM + BLOCK 3 (Res-CG v4) ON BUSI: ARCHITECTURE, TRAINING GUIDE AND RESULTS
+ Group 9, 2026F MLNN. Updated: 2026-12-25
+=====================================================================================
+
+Summary
+-------
+Block 3 (Res-CG v4) is a small module (541 parameters) placed between MCSAF and the
+classifier, trained end-to-end with the rest of the model. Compared with the MVP-CBM
+baseline (5 folds x 3 seeds = 15 paired runs):
+
+  - Val BMAC (mean of last 10 epochs) : +2.88 points, 12/15 wins, p = 0.004 (significant)
+  - Val BMAC (best epoch)             : +1.44 points, 11/15 wins, p = 0.035 (significant)
+  - Test BMAC                         : 89.47 vs 88.55 (+0.91, 9/15 wins,  p = 0.43)
+  - Test ACC                          : 88.80 vs 87.69 (+1.11, 10/15 wins, p = 0.26)
+
+On the test set the gain points the same way as on val but is not statistically
+significant. Details in section 4.
+
+
+1. WHERE BLOCK 3 SITS IN THE ARCHITECTURE
+-----------------------------------------
+
+  Image -> BiomedCLIP ViT-B/16 (trained) -> visual tokens
+                                         |
+              ICPM + AvgPool projector   |   concept text embeddings (30 concepts)
+                                         v
+                                 MCSAF (concept attention)
+                                         |
+                          c  = 30 concept scores  [B, 30]
+                                         |
+                          +--------------v---------------+
+                          |   BLOCK 3: Res-CG v4         |   <-- new module
+                          +--------------+---------------+
+                                         |
+                          c' [B, 30]     v
+                                 cls_head: Linear(30 -> 3)
+                                         |
+                                         v
+                          normal / benign / malignant
+
+30 concepts = 6 BI-RADS attributes x 5 values: Echogenicity, Shape, Margin,
+Orientation, Posterior_Features, Surrounding_Tissue (concept_dict['busi'] in
+train_mvpcbm.py).
+
+
+2. Res-CG v4 ARCHITECTURE
+-------------------------
+Code: model/rescg.py, class ResConceptGraphV4. Enabled with the --rescg4 flag.
+
+Input c [B, 30] is the concept scores produced by MCSAF. Output c' [B, 30] goes to cls_head.
+
+  (1) Per-concept standardisation (BatchNorm, no affine):
+          z = BN(c)                               z has mean 0, std 1 over the batch
+
+  (2) Restore the scale with a learnable affine (ActNorm-style initialisation):
+          h = a * z + b                           a, b in R^30
+      On the first training batch a = std(c) and b = mean(c), so h = c.
+      At step 0 the block therefore changes nothing: the model equals the baseline.
+
+  (3) Low-rank concept relation graph (as in v1):
+          A = (U V^T) * (1 - I)                   U, V in R^{30 x 8}; no self-loops
+      V is initialised to 0, so A = 0 at step 0.
+
+  (4) Residual message passing:
+          c' = h + gamma * ReLU(z) A              gamma: scalar, initialised to 1
+
+  Parameters: a (30) + b (30) + U (240) + V (240) + gamma (1) = 541.
+
+Why v4 differs from v1
+  - v1: c' = c + gamma * ReLU(c) A. MCSAF concept scores are mostly negative, so
+    ReLU(c) is almost always 0 and the graph sends almost no messages.
+  - On BUSI the concept scores vary very little across images (std about 0.018),
+    so cls_head (Linear 30 -> 3) barely learns.
+  - v4 computes the messages from the standardised ReLU(z), so about 48% of the
+    concepts are active. The learnable scale a grows from 0.018 to about 0.07,
+    which makes the differences between images larger for the classifier.
+  - After training: gamma is about 1.12-1.23 and mean |A| about 0.10
+    (v1: only about 0.01-0.05). The block is actually used.
+
+Also tried and dropped (code removed): mixup in concept space. It was worse than
+plain v4 on both val and test (see section 4.4).
+
+
+3. TRAINING GUIDE
+-----------------
+
+3.1 One command: train everything and print the results
+  bash experiments/run_block3.sh 0          # 0 = GPU id
+
+  This single command:
+    1. builds dataset/busi/*.npy if missing (unzips Dataset_BUSI.zip from the repo
+       root into dataset/busi_raw/ and runs dataset_utils/build_busi_npy.py),
+    2. trains the MVP-CBM baseline and Res-CG v4 on 5 folds x 3 seeds
+       (30 runs, about 14-15 min each, about 7.5 h in total on one RTX 3090),
+       and prints val/test BMAC and ACC after every run,
+    3. prints the comparison tables of section 4 (test, val, per fold, with paired
+       Δ, wins and p-values) and saves them to experiments/results_block3.txt.
+
+  Runs that already have checkpoint/busi/<name>/result.json are skipped. If the
+  script is stopped, run the same command again and it continues where it stopped;
+  once everything is trained it only prints the tables.
+
+  Optional settings (environment variables):
+    FOLDS="0 1 2 3 4"   folds to run (default: all 5)
+    SEEDS="0 1 2"       seeds to run (default: 3 seeds)
+    VARIANTS="baseline rescg4"   models; add rescg to include Res-CG v1
+    PY=/path/to/python  python to use (default: auto-detects the mvpcbm conda env)
+    EPOCHS=2            quick smoke test only (default: 100 epochs, as in the paper)
+  Example, fold 2 only with one seed:
+    FOLDS=2 SEEDS=0 bash experiments/run_block3.sh 0
+
+3.2 Environment
+  conda env mvpcbm (python 3.8, torch 2.0.1+cu117, timm 0.9.2, open_clip 2.29.0).
+  The script finds it automatically. The system python fails with
+  "No module named tensorboard".
+  GPU: about 21 GB VRAM at batch size 128.
+
+3.3 Train a single run by hand (one fold, one seed)
+  python train_mvpcbm.py -d busi --data-path ./dataset/busi/ --gpu 0 \
+      --seed 0 --flag 2 -u rescg4_seed0 --rescg4 --save-light
+
+  Baseline for comparison: the same command without --rescg4, with -u baseline_seed0.
+
+  Options:
+    --flag k        fold used for testing (0..4). Each fold: train 625 / val 77 / test 78.
+    --seed s        seed. Each paired comparison uses the same fold and the same seed.
+    --rescg4        enable Block 3 v4.
+    --rescg-rank 8  rank of U, V (default 8).
+    --rescg-lr-mult 10   Block 3 learning rate = lr x 10 = 1e-3 (default).
+    --save-light    save only best.pth (without the text tower, about 0.38 GB).
+  Everything else is the original setting: AdamW, lr 1e-4, batch 128, 100 epochs,
+  5 warm-up epochs.
+
+  Safety check: at the first training step the script checks that every Block 3
+  parameter receives a gradient. The log shows:
+      block-3 grad check ok: 5 tensors, ...
+  If the block is not wired into forward(), training stops with an AssertionError.
+
+  Outputs of a run (<name> = <variant>_seed<s> for fold 2, <variant>_f<k>_seed<s> otherwise):
+    checkpoint/busi/<name>/result.json   val/test BMAC, ACC, gamma, |A|, ...
+    checkpoint/busi/<name>/best.pth      checkpoint at the epoch with the best val BMAC
+    experiments/logs/<name>.log          training log (one line per epoch)
+    log/busi/<name>                      tensorboard
+
+3.4 Tables only (from runs already trained)
+  python experiments/compare_5fold.py --out experiments/results_block3.txt rescg4
+  (add rescg to include Res-CG v1; --folds / --seeds to restrict the runs)
+
+
+4. RESULTS (BUSI, 5 folds x 3 seeds = 15 runs per model)
+--------------------------------------------------------
+Protocol as in the paper: test is read at the epoch with the best val BMAC. The
+configuration was chosen on val only, never on test. BMAC = balanced accuracy.
+Δ is the paired difference to the baseline (same fold, same seed).
+
+4.1 Test
+
+  Model              Test BMAC       Δ BMAC   wins   p       Test ACC        Δ ACC   wins   p
+  ------------------ --------------  -------  -----  -----   --------------  ------  -----  -----
+  Baseline MVP-CBM   88.55 ± 4.18      -        -      -     87.69 ± 4.33      -       -      -
+  Res-CG v1          88.96 ± 3.56    +0.41    9/15   0.73    88.29 ± 3.39    +0.60   6/15   0.59
+  Res-CG v4          89.47 ± 5.15    +0.91    9/15   0.43    88.80 ± 5.18    +1.11  10/15   0.26
+
+  Test BMAC without epoch selection (mean of the last 10 epochs):
+  Baseline 89.59 ± 5.11 | v1 89.85 (+0.26, p = 0.81) | v4 90.47 (+0.88, 9/15, p = 0.45)
+
+4.2 Val
+
+  Model              Best val BMAC             Val BMAC, mean of last 10 epochs
+  ------------------ ------------------------  --------------------------------
+  Baseline MVP-CBM   93.10 ± 3.36              87.96 ± 5.82
+  Res-CG v1          93.01  (-0.10, p = 0.85)  88.86  (+0.89, p = 0.29)
+  Res-CG v4          94.54  (+1.44, 11/15,     90.84  (+2.88, 12/15,
+                             p = 0.035)                p = 0.004)
+
+4.3 Test BMAC / ACC per fold (mean of 3 seeds)
+
+  Fold          f0              f1              f2              f3              f4
+  Baseline      87.40 / 87.18   85.65 / 82.91   92.47 / 92.74   87.98 / 88.03   89.26 / 87.61
+  Res-CG v1     88.63 / 88.89   87.72 / 85.47   92.82 / 93.16   85.52 / 86.75   90.11 / 87.18
+  Res-CG v4     90.22 / 90.17   82.23 / 82.05   94.41 / 94.44   87.43 / 87.18   93.04 / 90.17
+
+  Against the baseline, v4 is higher on f0, f2, f4 (+1.9 to +3.8 BMAC) and lower on
+  f1 (-3.4) and f3 (-0.6).
+  Fold 2 (the code's default fold) is the easiest: v4 reaches 94.41 BMAC / 94.44 ACC.
+  The paper reports 92.20 BMAC / 93.29 ACC, on a single split only.
+
+4.4 Ablation: v4 + mixup in concept space (Beta(0.4, 0.4); dropped, code removed)
+  Test BMAC 88.85 ± 5.87 (+0.30 vs baseline, p = 0.75), ACC 88.80.
+  Best val 93.78, mean val of the last 10 epochs 89.70: lower than v4 without mixup.
+  The final version therefore does not use mixup.
+
+
+5. DISCUSSION
+-------------
+  - v4 is the best Block 3 version among those tried (v1, the attribute-mask and
+    BI-RADS prior variants, v4 + mixup). On val, v4 gives a statistically
+    significant improvement.
+  - On test, v4 adds +0.9 BMAC and +1.1 ACC over the baseline. The gain points the
+    same way as on val but is smaller than the run-to-run variation (std about 4-5
+    points), so 15 runs are not enough to call it significant.
+  - Run-to-run variation is large: the same configuration with a different seed can
+    differ by 3-6 points. Every comparison therefore uses pairs with the same fold
+    and seed, over 15 runs. Do not draw conclusions from a single run.
+  - Limitations: fold 1 is v4's weak fold. The 5-fold mean does not reach 95.

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+# large / third-party files
+checkpoint/
+dataset/busi/
+dataset/busi_raw/
+Dataset_BUSI.zip
+ML_Paper.pdf
+*.pptx
+# scratch notes
+experiments/logs/smoke_vram.txt
+experiments/logs/summary_rescg2.txt

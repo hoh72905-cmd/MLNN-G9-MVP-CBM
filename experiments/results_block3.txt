@@ -1,0 +1,20 @@
+BUSI, folds [0, 1, 2, 3, 4] x seeds [0, 1, 2] = 15 paired runs per model
+Test is read at the epoch with the best val BMAC. Δ = paired difference to the baseline
+(same fold, same seed): mean Δ, wins / pairs, paired t-test p-value.
+
+1) TEST
+  Model              Test BMAC       Δ BMAC  wins  p           Test ACC        Δ ACC  wins  p           
+  ----------------------------------------------------------------------------------------------------
+  Baseline MVP-CBM    88.55 ± 4.18      -                       87.69 ± 4.33      -                     
+  Res-CG v4           89.47 ± 5.15   +0.91   9/15  p=0.430      88.80 ± 5.18   +1.11  10/15  p=0.259    
+
+2) VAL BMAC, and test BMAC without epoch selection
+  Model              Best val        Δ  wins  p                Last-10 val     Δ  wins  p                Last-10 test    Δ  wins  p               
+  --------------------------------------------------------------------------------------------------------------------------------------------
+  Baseline MVP-CBM    93.10 ± 3.36      -                       87.96 ± 5.82      -                       89.59 ± 5.11      -                     
+  Res-CG v4           94.54 ± 2.49   +1.44  11/15  p=0.035      90.84 ± 4.41   +2.88  12/15  p=0.004      90.47 ± 4.97   +0.88   9/15  p=0.449    
+
+3) TEST BMAC / ACC PER FOLD (mean over seeds)
+  Model              fold 0          fold 1          fold 2          fold 3          fold 4         
+  Baseline MVP-CBM   87.40 / 87.18   85.65 / 82.91   92.47 / 92.74   87.98 / 88.03   89.26 / 87.61  
+  Res-CG v4          90.22 / 90.17   82.23 / 82.05   94.41 / 94.44   87.43 / 87.18   93.04 / 90.17  

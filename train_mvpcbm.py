@@ -22,7 +22,10 @@ from torchvision.utils import make_grid, save_image
 import matplotlib.pyplot as plt
 
 import timm
-from dataset.dataset import SkinDataset, cmmdDataset, busiDataset, idridDataset, cmDataset, nctDataset, siimDataset
+import json
+import random
+# Only SkinDataset ships with the official release; busiDataset was added for this reproduction.
+from dataset.dataset import SkinDataset, busiDataset
 from model import mvpcbm
 import utils
 
@@ -31,12 +34,7 @@ DEBUG = False
 
 dataset_dict = {
     'isic2018': SkinDataset,
-    'cmmd': cmmdDataset,
     'busi': busiDataset,
-    'idrid': idridDataset,
-    'cm': cmDataset,
-    'nct': nctDataset,
-    'siim': siimDataset
 }
 
 def train_net(model, config):
@@ -76,16 +74,20 @@ def train_net(model, config):
     elif config.optimizer == 'adam':
         optimizer = optim.Adam(model.parameters(), lr=config.lr)
     elif config.optimizer == 'adamw':
-        optimizer = optim.AdamW([
+        param_groups = [
             {'params': model.get_backbone_params(), 'lr': config.lr * 0.1},
             {'params': model.get_bridge_params(), 'lr': config.lr},
-        ])
+        ]
+        if model.use_rescg or model.use_rescg4:  # Block 3 parameters (lr x rescg_lr_mult)
+            param_groups.append({'params': model.get_rescg_params(), 'lr': config.lr * config.rescg_lr_mult, 'lr_mult': config.rescg_lr_mult})
+        optimizer = optim.AdamW(param_groups)
 
 
     BMAC, acc, _, _ = validation(model, valLoader, criterion)
     print('BMAC: %.5f, Acc: %.5f'%(BMAC, acc))
 
     best_acc = 0
+    best_record = {}
 
     for epoch in range(config.epochs):
         print('Starting epoch {}/{}'.format(epoch+1, config.epochs))
@@ -119,6 +121,12 @@ def train_net(model, config):
             loss = loss_cls + loss_concepts / (1000*idx)+ sparse_loss
 
             loss.backward()
+            if epoch == 0 and i == 0:  # the block must be in the graph: every parameter gets a gradient
+                blk = net.get_rescg_params()
+                dead = [tuple(p.shape) for p in blk if p.grad is None]
+                assert not dead, 'Block-3 parameters receive no gradient: %s' % dead
+                if blk:
+                    print('block-3 grad check ok: %d tensors, |grad| sum %.3e' % (len(blk), sum(float(p.grad.abs().sum()) for p in blk)))
             optimizer.step()
 
             epoch_loss_cls +=  loss.item()
@@ -137,7 +145,7 @@ def train_net(model, config):
         if not os.path.isdir('%s%s/'%(config.cp_path, config.unique_name)):
             os.makedirs('%s%s/'%(config.cp_path, config.unique_name))
         
-        if (epoch+1) % 50 == 0:
+        if (epoch+1) % 50 == 0 and not config.save_light:
             torch.save(model.state_dict(), '%s%s/CP%d.pth'%(config.cp_path, config.unique_name, epoch+1))
 
         val_BMAC, val_acc, val_loss_cls, val_loss_concept = validation(model, valLoader, criterion)
@@ -156,15 +164,35 @@ def train_net(model, config):
         writer.add_scalar('LR/lr', lr, epoch+1)
 
 
+        print('epoch %d val BMAC: %.2f ACC: %.2f | test BMAC: %.2f ACC: %.2f' % (epoch+1, val_BMAC, val_acc, test_BMAC, test_acc))
         if val_BMAC >= best_acc:
             best_acc = val_BMAC
+            best_record = {'epoch': epoch+1, 'val_BMAC': val_BMAC, 'val_ACC': val_acc,
+                           'test_BMAC': test_BMAC, 'test_ACC': test_acc}
             if not os.path.exists(config.cp_path):
                 os.makedirs(config.cp_path)
-            torch.save(model.state_dict(), '%s%s/best.pth'%(config.cp_path, config.unique_name))
+            sd = model.state_dict()
+            if config.save_light:  # frozen text tower comes from the pretrained weights
+                sd = {k: v for k, v in sd.items() if not k.startswith('model.text.')}
+            torch.save(sd, '%s%s/best.pth'%(config.cp_path, config.unique_name))
           
 
         print('save done')
         print('BMAC: %.5f/best BMAC: %.5f, Acc: %.5f'%(val_BMAC, best_acc, val_acc))
+
+    best_record.update({'last_test_BMAC': test_BMAC, 'last_test_ACC': test_acc,
+                        'seed': config.seed, 'flag': config.flag, 'unique_name': config.unique_name})
+    if getattr(model, 'use_rescg', False):
+        np.save('%s%s/rescg_relation.npy' % (config.cp_path, config.unique_name), model.rescg.relation().detach().cpu().numpy())
+        best_record['rescg_gamma'] = float(model.rescg.gamma.item())
+    if getattr(model, 'use_rescg4', False):
+        np.save('%s%s/rescg_relation.npy' % (config.cp_path, config.unique_name), model.rescg4.relation().detach().cpu().numpy())
+        best_record.update({'rescg_gamma': float(model.rescg4.gamma.item()),
+                            'rescg_absA': float(model.rescg4.relation().abs().mean().item()),
+                            'rescg_scale_mean': float(model.rescg4.scale.mean().item())})
+    print('RESULT', json.dumps(best_record))
+    with open('%s%s/result.json' % (config.cp_path, config.unique_name), 'w') as f:
+        json.dump(best_record, f, indent=2)
 
 
         
@@ -225,11 +253,22 @@ if __name__ == '__main__':
      
     parser.add_option('--flag', type='int', dest='flag', default=2)
     parser.add_option('--gpu', type='str', dest='gpu', default='0')
+    parser.add_option('--seed', type='int', dest='seed', default=None)
+    parser.add_option('--rescg', dest='rescg', action='store_true', default=False, help='Block [3] Res-CG v1 (as in the proposal slide)')
+    parser.add_option('--rescg-rank', type='int', dest='rescg_rank', default=8)
+    parser.add_option('--rescg4', dest='rescg4', action='store_true', default=False, help='Block [3] Res-CG v4 (final): normalised residual concept graph')
+    parser.add_option('--rescg-lr-mult', type='float', dest='rescg_lr_mult', default=10.0)
+    parser.add_option('--save-light', dest='save_light', action='store_true', default=False, help='save only best.pth, without the frozen text tower')
    
 
     (config, args) = parser.parse_args()
     
     os.environ['CUDA_VISIBLE_DEVICES'] = config.gpu
+    if config.seed is not None:
+        random.seed(config.seed)
+        np.random.seed(config.seed)
+        torch.manual_seed(config.seed)
+        torch.cuda.manual_seed_all(config.seed)
 
     config.log_path = config.log_path + config.dataset + '/'
     config.cp_path = config.cp_path + config.dataset + '/'

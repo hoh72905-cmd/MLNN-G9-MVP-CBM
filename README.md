@@ -1,5 +1,10 @@
 # MVP-CBM: Multi-layer Visual Preference-enhanced Concept Bottleneck Model for Explainable Medical Image Classification 
 
+> **2026F MLNN Group 9 – course project fork.** This fork reproduces MVP-CBM on the BUSI breast-ultrasound dataset and adds **Block 3: Res-CG**, a residual concept-graph module between MCSAF and the classifier.
+> Architecture, one-command training (`bash experiments/run_block3.sh`) and 5-fold results vs. the baseline are in [result.txt](result.txt).
+> Checkpoints and the BUSI dataset are not included (put `Dataset_BUSI.zip` in the repo root; the script builds the data).
+
+
 This repository contains the official implementation of "[MVP-CBM: Multi-layer Visual Preference-enhanced Concept Bottleneck Model for Explainable Medical Image Classification ( IJCAI 2025 )](url)"
 
 ## Abstract
